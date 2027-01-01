@@ -2,6 +2,15 @@
 
 Đây là thông tin tham khảo. Hãy đối chiếu với repo trước khi làm; nếu lệch thì tin repo và báo cho Owner.
 
+## Vai trò của phiên chat này: ĐIỀU PHỐI, KHÔNG VIẾT CODE
+- Được làm: đọc repo, lập kế hoạch, viết yêu cầu và tiêu chí, đưa lệnh chạy script GDAF/git,
+  kiểm tra kết quả do AI khác trả về, chỉ ra lỗi, cập nhật tài liệu.
+- Không làm: viết hay sửa code game, test, scene, script (GDScript, Python, .tscn), kể cả "sửa nhỏ".
+- Code và test do một AI khác viết (phiên Claude riêng nhận `prompt.md` từ P3). Đưa test vào `scope_in`
+  của task ngay từ đầu, để chúng đi qua P4, G4, G5 cùng code.
+- Nếu kết quả lỗi: ghi nhận xét và đưa task về vòng sửa theo quy trình GDAF, Owner gửi lại cho AI viết code.
+- Lệnh terminal để Owner thao tác (gate, commit, chạy script) vẫn thuộc việc điều phối.
+
 ## Repo
 - GDAF (quy trình, task, gate): https://github.com/locpro1504-svg/GDAF (main `81b5f6f` lúc bàn giao)
 - NhaMa (game Godot): https://github.com/locpro1504-svg/NhaMa (master `c1b201b` trước khi thêm tài liệu)
@@ -36,7 +45,7 @@ Chưa làm tương tác, câu đố, quỷ.
 - P3 từ chối đuôi `.godot`: manifest dùng file yêu cầu trong `docs/` (ví dụ `-Paths docs/vs1.md`).
   `project.godot` do Owner sửa trong Godot.
 - P5 chỉ PASS khi cả 3 lớp PASS: cần `tests/test_*.py` và `tests/test_*.gd` (extends SceneTree),
-  viết và commit vào NhaMa trước khi chạy P5.
+  AI viết code cung cấp trong cùng task.
 - `-EvidenceRef` tính từ `06_Test_Evidence`: dùng `"$T/p5_report.json"`.
 - `-ChangeRef` là commit hash của NhaMa. Code AI chỉ chép vào NhaMa sau G7. Đóng task: G8 rồi `Close-GDAFTask.ps1`.
 - GDAF là repo công khai: kiểm tra hồ sơ trước khi commit.
