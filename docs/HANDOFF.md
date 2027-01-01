@@ -1,16 +1,31 @@
-# Bàn giao cho phiên chat mới (cập nhật 01/01/2027, sau VS-1)
+# Bàn giao cho phiên chat mới (cập nhật 01/01/2027, sau VS-1, đổi phân vai)
 
 Đây là thông tin tham khảo. Hãy đối chiếu với repo trước khi làm; nếu lệch thì tin repo và báo cho Owner.
 
-## Vai trò của phiên chat này: ĐIỀU PHỐI, KHÔNG VIẾT CODE
-- Được làm: đọc repo, lập kế hoạch, viết yêu cầu và tiêu chí, đưa lệnh chạy script GDAF/git,
-  kiểm tra kết quả do AI khác trả về, chỉ ra lỗi, cập nhật tài liệu.
-- Không làm: viết hay sửa code game, test, scene, script (GDScript, Python, .tscn), kể cả "sửa nhỏ".
-- Code và test do một AI khác viết (phiên Claude riêng nhận `prompt.md` từ P3). Đưa test vào `scope_in`
-  của task ngay từ đầu, để chúng đi qua P4, G4, G5 cùng code.
-- Nếu kết quả lỗi: ghi nhận xét, Owner gửi lại cho AI viết code. Lỗi phát hiện trước khi import
-  (task còn HANDED_OFF) thì chỉ cần nhập bản mới; sau đó thì đưa task về vòng sửa theo quy trình GDAF.
-- Lệnh terminal để Owner thao tác (gate, commit, chạy script) vẫn thuộc việc điều phối.
+## Phân vai (Owner đặt ngày 01/01/2027)
+**Phiên chat này: ĐIỀU PHỐI.** Trả lời bằng tiếng Việt.
+- Được làm: đọc repo, lập kế hoạch, soạn yêu cầu, tiêu chí và prompt, đưa lệnh, tổng hợp kết quả,
+  cập nhật tài liệu.
+- Không làm: viết hay sửa code game, test, scene, script (GDScript, Python, .tscn), kể cả "sửa nhỏ";
+  không tự chạy test.
+
+**AI viết code (chat riêng):** nhận `prompt.md` từ P3, trả `GDAF-RESULT v1` gồm cả code và test.
+
+**AI test và review (chat riêng, khác AI viết code):** kiểm tra kết quả, báo cho điều phối. Không sửa code.
+
+**Owner:** chuyển file qua lại, chạy lệnh, chơi thử, là người duy nhất duyệt gate.
+
+Không AI nào tự duyệt, merge hay push. Đưa test vào `scope_in` của task ngay từ đầu, để chúng đi qua
+P4, G4, G5 cùng code.
+
+## Quy trình kiểm tra kết quả (trước khi import, task còn HANDED_OFF)
+1. AI viết code trả kết quả. Điều phối đưa Owner prompt cho AI test và review, kèm danh sách file đính kèm.
+2. Báo cáo review phải ghi: ĐẠT hay KHÔNG ĐẠT; lỗi theo từng file và dòng; phần nào đã CHẠY THẬT
+   (lệnh và kết quả), phần nào chỉ ĐỌC; đối chiếu từng tiêu chí nghiệm thu; test nào quá dễ hoặc thiếu.
+3. Điều phối đọc báo cáo và nêu kết luận. Không đạt thì soạn nhận xét để Owner gửi AI viết code,
+   rồi cho review lại.
+4. AI review không chạy được thì không coi là đã test. P5 trên máy Owner là bằng chứng chính thức.
+5. Đạt thì mới import. Lỗi phát hiện sau khi import thì đưa task về vòng sửa theo quy trình GDAF.
 
 ## Repo
 - GDAF (quy trình, task, gate): https://github.com/locpro1504-svg/GDAF (main `8b7089b`)
@@ -31,8 +46,9 @@
   `scenes/test_room.tscn` dùng Player, `tests/test_vs1.gd`, `tests/test_vs1_contract.py`.
   Yêu cầu ở `docs/vs1.md`. P5 PASS cả ba lớp, Owner chơi thử đạt.
 
-## Việc tiếp theo: VS-2 (chưa lập kế hoạch)
+## Việc tiếp theo: VS-2 (kế hoạch chưa được duyệt)
 Theo `docs/game_design.md`: nhặt, đặt, đọc, mở, vá ảnh đơn giản. Phím `interact` (E) đã đăng ký.
+Đề xuất tách VS-2a (nhặt, đặt, đọc, mở) và VS-2b (vá ảnh): Owner chưa duyệt.
 
 ## Còn tồn
 - Chỉnh độ nhạy chuột trong game (`mouse_sensitivity` đã là biến @export).
@@ -56,7 +72,7 @@ Theo `docs/game_design.md`: nhặt, đặt, đọc, mở, vá ảnh đơn giản
   vào manifest. `project.godot` do Owner sửa trong Godot.
 - P5 chỉ PASS khi cả 3 lớp PASS: cần `tests/test_*.py` và `tests/test_*.gd` (extends SceneTree),
   AI viết code cung cấp trong cùng task.
-- Đọc và chạy thử kết quả trên bản sao trước khi import. VS-1 bản đầu sai số đếm ca trong test.
+- Kết quả phải qua AI test và review trước khi import. VS-1 bản đầu sai số đếm ca trong test.
 - Chơi thử trước G6 trên bản sao: chép NhaMa (bỏ `.git`, `.godot`) sang thư mục mới, đè
   `04_Workspace\Review\TASK\IMPORT\files` lên, chạy `--import` rồi mở `res://scenes/test_room.tscn`.
 - `-EvidenceRef` tính từ `06_Test_Evidence`: dùng `"$T/p5_report.json"`.
