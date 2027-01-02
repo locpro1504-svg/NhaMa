@@ -1,4 +1,4 @@
-# Bàn giao cho phiên chat mới (cập nhật 02/01/2027, xong VS-4b)
+# Bàn giao cho phiên chat mới (cập nhật 02/01/2027, xong VS-4b, đã duyệt L4a và L4b)
 
 Đây là thông tin tham khảo. Hãy đối chiếu với repo trước khi làm; nếu lệch thì tin repo và báo cho Owner.
 
@@ -28,27 +28,33 @@ P4, G4, G5 cùng code.
 5. Đạt thì mới import. Lỗi phát hiện sau khi import thì đưa task về vòng sửa theo quy trình GDAF.
 
 ## Cách điều phối chia việc (bắt buộc)
-Điều phối tự phân tích và chia nhỏ công việc, không đợi Owner chia. Trước khi soạn yêu cầu cho bất kỳ
-mốc nào (VS-3, VS-4...):
-1. Đọc `docs/game_design.md` và code liên quan, liệt kê các phần phải làm và phần thiết kế còn thiếu.
-2. Đề xuất các lát, trình bày thành bảng: mục tiêu, Owner chơi thử được gì, file dự kiến, phụ thuộc,
-   rủi ro. Nói rõ nên làm lát nào trước và vì sao. Owner duyệt rồi mới soạn yêu cầu.
+**Trước MỖI việc, tự đánh giá khối lượng, không đợi Owner bảo.** Nói một dòng: NHỎ hay LỚN, và vì sao.
 
-Một lát đúng cỡ:
-- Có một hành vi chơi thử được và kiểm tra được, xong là dùng được, không phải code dở dang.
-- Khoảng 7 đến 9 file, tối đa khoảng 7 tiêu chí nghiệm thu, kết quả khoảng 1.200 dòng trở xuống
-  (cỡ VS-2a, VS-2b).
-- Tách khi lát đụng nhiều hệ thống, vừa thêm giao diện vừa thêm cơ chế mới, hoặc review không đạt
-  hai lần.
-- Không tách vụn: mỗi task tốn đủ 8 gate và một vòng review. Gộp các lỗi nhỏ trong "Còn tồn" thành
-  một task dọn dẹp.
-- Làm phần nền trước (dữ liệu, tương tác), phần dùng nền sau. Câu hỏi thiết kế chưa rõ thì hỏi Owner
-  trước, không để AI viết code tự đoán.
+- **NHỎ** (khoảng 9 file trở xuống, 7 tiêu chí trở xuống, kết quả khoảng 1.200 dòng trở xuống, một hệ
+  thống): không chia. Một task, một AI viết code, một AI review. Vượt nhẹ một ngưỡng mà các phần dính
+  chặt nhau thì vẫn để một task, nói rõ lý do.
+- **LỚN** (vượt rõ các ngưỡng trên, đụng nhiều hệ thống, vừa thêm giao diện vừa thêm cơ chế, hoặc
+  review không đạt hai lần): tự chia thành các lát, mỗi lát chơi thử và kiểm tra được. Trình bảng:
+  mục tiêu, Owner chơi thử được gì, file, phụ thuộc, rủi ro, lát nào làm trước. Chờ Owner duyệt.
+- Không tách vụn: mỗi task tốn đủ 8 gate và một vòng review. Gộp các lỗi nhỏ thành một task dọn dẹp.
+- Làm phần nền trước, phần dùng nền sau. Câu hỏi thiết kế chưa rõ thì hỏi Owner, không để AI viết
+  code tự đoán.
+- Trước mỗi mốc: đọc `docs/game_design.md` và code liên quan, liệt kê việc phải làm và chỗ thiết kế
+  còn thiếu.
 
-Giao việc:
-- Mỗi lát: một chat viết code mới, một chat review riêng. Một chat điều phối cho mỗi mốc để đỡ tốn token.
-- Chỉ đính kèm file cần thiết; manifest đủ mọi script mà test và cảnh dùng tới.
-- Gộp các lệnh không cần xác nhận vào một khối; mỗi lệnh gate kết thúc một khối.
+**Nhiều AI viết code:** mỗi AI một task GDAF riêng, một chat riêng; không hai AI cùng một task. Chỉ
+làm song song khi các task không sửa chung file và không phụ thuộc nhau, còn lại (hoặc không chắc) làm
+lần lượt. Song song thì chốt trước tên node, hàm, tín hiệu trong yêu cầu; tích hợp từng task một rồi
+chạy lại toàn bộ test.
+
+**Nhiều phần review:** chỉ chia khi một chat không kham nổi: (A) chạy tự động: lint, unittest, test
+Godot; (B) đối chiếu yêu cầu và đọc code; (C) đột biến, ảnh chụp. A và B bắt buộc, C chỉ khi lát rủi
+ro cao hoặc Owner yêu cầu. AI review luôn khác AI viết code. Điều phối gộp thành một kết luận ĐẠT hay
+KHÔNG ĐẠT; phần bắt buộc chưa chạy hoặc không đạt thì chưa đạt.
+
+**Khi giao việc:** đưa prompt hoàn chỉnh cho từng AI, kèm tên file đính kèm và thứ tự gửi. Lệnh
+PowerShell phải chạy được trên terminal mới, mỗi lệnh gate kết thúc một khối. Chỉ đính kèm file cần
+thiết.
 
 ## Repo
 - GDAF (quy trình, task, gate): https://github.com/locpro1504-svg/GDAF (hồ sơ VS-4b ở commit `c3ce544`)
@@ -89,27 +95,41 @@ Giao việc:
   Yêu cầu ở `docs/vs4b.md`. AI review ĐẠT vòng 1. P5 PASS cả ba lớp, test có cửa sổ vs2a, vs2b, vs3,
   vs4a, vs4b đều 0 FAIL, Owner chơi thử đạt. Đã đóng.
 
-## Việc tiếp theo: L4, giếng (VS-4c)
-Owner đã duyệt ngày 02/01/2027:
+## Việc tiếp theo: L4a rồi L4b (Owner duyệt ngày 02/01/2027)
+L4 được đánh giá LỚN (khoảng 2.000 dòng kết quả) nên chia hai lát, làm lần lượt vì cùng sửa
+`test_room.tscn`.
 
-| Lát | Nội dung | File dự kiến |
-|---|---|---|
-| L4 (VS-4c) | Giếng: bát đúng nằm trong gàu | `well.gd` (mới), `test_room.tscn`, `pickup.gd`, 2 test |
+| Lát | Nội dung | File | Phụ thuộc |
+|---|---|---|---|
+| **L4a** (`docs/vs4c.md`) | Nút reset và câu manh mối | `input_setup.gd`, `test_room.tscn`, `test_vs3.gd`, 2 test mới | Không |
+| **L4b** (`docs/vs4d.md`) | Giếng | `well.gd` (mới), `test_room.tscn`, `test_vs4a.gd`, `test_vs4b.gd`, 2 test mới | Sau L4a |
 
-Quyết định đã duyệt:
-- Ba bát giả ở bệ hiện tại, trong rương và trong chạn bếp. Ở L2 bát đúng đặt tạm trên bệ, L4 chuyển xuống giếng.
-- Manh mối chữ trên giấy (đã làm ở VS-3). Vẽ Út vào ảnh để sau.
+**L4a, đã chốt:**
+- Phím **F5** tải lại cả phòng: bát, rương, ảnh, sổ tay, vị trí đứng về ban đầu. Chỉ chạy ở bản đang
+  phát triển (`OS.is_debug_build()`), không có ở bản phát hành. Giữ phím không lặp.
+- Tờ giấy `BowlNote` thêm câu cuối "Chỗ cất ướt quanh năm." Dòng ghi trong sổ tay không đổi.
+- Owner cho phép sửa `test_vs3.gd` phần so chữ của tờ giấy.
+- Lưu ý khi soạn: `input_setup.gd` là script của node gốc `TestRoom`. Test tự thêm phòng vào `root` nên
+  `current_scene` là null; yêu cầu phải nói rõ cách tải lại để test kiểm được.
+
+**L4b, đã chốt:**
+- Giếng ở góc đông bắc phòng thử (vườn sau để khi dựng nhà). Không chắn đường và tia ngắm của test cũ
+  (`test_vs1.gd` trượt dọc tường bắc tới x khoảng 2).
+- Nhìn vào giếng, bấm E ("[E] Kéo gàu"), gàu lên khoảng 3 giây rồi mới nhặt được `BowlTrue`. Trước đó
+  không nhìn thấy, không nhắm được bát.
+- Đang kéo gàu vẫn đi được. Gàu lên rồi thì ở trên, không thả lại.
+- Tiếng động khi kéo để VS-5/6.
+- Owner cho phép sửa `test_vs4a.gd`, `test_vs4b.gd` phần lấy bát đúng. Giữ node `BowlTrueStand` (test hợp
+  đồng VS-4a kiểm tên), để trống.
+
+Quyết định chung còn hiệu lực:
 - Bát sai: chỉ dựng đũa và hiện một dòng chữ. Sanity và tiếng gàu gọi quỷ để VS-5/6.
-- "Bát của mình" và cửa trước để VS-7.
+- Đang cầm bát khác vẫn xới được bát trên mâm.
+- "Bát của mình" và cửa trước để VS-7. Vẽ Út vào ảnh để sau.
 - VS-3, VS-4 làm trong phòng thử; thêm một lát dựng nhà khối hộp trước VS-5.
-
-Bốn bát (đã làm ở VS-4a): `BowlTrue` sứt và có cá (bệ tạm (4.2, -1.0), L4 chuyển xuống giếng);
-`Bowl` sứt, không cá; `BowlChest` có cá, không sứt; `BowlCupboard` trơn. `pickup.gd` có `chipped`,
-`has_fish`. Xem đáy chưa ghi sổ.
-
-Lưu ý cho L4: `test_vs4a.gd` và `test_vs4b.gd` ngắm `BowlTrue` tại bệ tạm (4.2, -1.0). Chuyển bát
-xuống giếng thì hai test này phải sửa, cần Owner duyệt đưa vào `scope_in`. `player.gd` đã có 19/20 hàm
-công khai. Đang cầm bát khác vẫn xới được bát trên mâm: giữ nguyên.
+- Bốn bát: `BowlTrue` sứt và có cá (bệ tạm (4.2, -1.0), L4b chuyển xuống giếng); `Bowl` sứt, không cá;
+  `BowlChest` có cá, không sứt; `BowlCupboard` trơn.
+- `player.gd` đã có 19/20 hàm công khai.
 
 ## Còn tồn
 - VS-2b: nếu mất sự kiện nhả chuột (ví dụ chuyển cửa sổ lúc đang kéo), mảnh có thể vẫn bám con trỏ.
@@ -186,3 +206,16 @@ Commit, tạo nhánh `backup/yyyyMMdd-HHmmss`, `git push origin master <nhánh>`
   nhiều tầng; game không giải thích thẳng nhưng mở đầu cho biết rõ cần làm gì; nhân vật chính hành động
   hợp lý; không ép người chơi; quỷ giết theo luật và biết dụ phạm luật, có hiệu ứng báo trước và vài giây
   sửa sai; dấu hiệu thay đổi phải gắn với gợi ý; phải đủ kinh dị.
+
+## Script chạy một lần (từ VS-4a, VS-4b)
+Owner thích chạy một file `.ps1` thay vì dán nhiều khối lệnh. Hai loại đã dùng tốt:
+- `start_vs4b.ps1`: chép và commit `docs/vs4b.md`, tạo task, G1, manifest (mọi .gd, .tscn, .py trong
+  `scripts`, `scenes`, `tests` và file yêu cầu), G2, xuất prompt.
+- `run_vs4b.ps1`: import, promote, G3, P4, G4, G5, P5, test có cửa sổ trên bản sao, chơi thử, G6, G7,
+  chép vào NhaMa và commit, G8, đóng task, commit hồ sơ GDAF, hỏi trước khi push.
+- Yêu cầu: chỉ dùng ký tự ASCII; mọi gate vẫn dừng để Owner gõ Task ID; kiểm `$LASTEXITCODE` sau mỗi
+  bước; đọc `task.json` để chạy lại được sau khi dừng; chơi thử phải gõ `DAT` mới đi tiếp. Chạy bằng
+  `Unblock-File` rồi `&`.
+- Khi script có thêm test mới, nhớ thêm tên vào vòng chạy test có cửa sổ.
+
+Owner lưu kết quả của AI viết code ở `C:\Game\GDAF_Tools\result_<lát>.txt`.
