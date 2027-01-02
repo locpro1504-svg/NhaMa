@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/photo_ui.gd" id="1_photo_ui"]
+
+[node name="PatchUI" type="CanvasLayer"]
+visible = false
+layer = 2
+script = ExtResource("1_photo_ui")
+
+[node name="Board" type="Control" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -200.0
+offset_right = 400.0
+offset_bottom = 200.0
+mouse_filter = 2
+
+[node name="Background" type="ColorRect" parent="Board"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 800.0
+offset_bottom = 400.0
+mouse_filter = 2
+color = Color(0.13, 0.12, 0.11, 0.95)
+
+[node name="Frame" type="ColorRect" parent="Board"]
+offset_left = 40.0
+offset_top = 50.0
+offset_right = 340.0
+offset_bottom = 350.0
+mouse_filter = 2
+color = Color(0.3, 0.27, 0.23, 1)
+
+[node name="Pieces" type="Control" parent="Board"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 800.0
+offset_bottom = 400.0
+mouse_filter = 2
+
+[node name="Piece0" type="Control" parent="Board/Pieces"]
+offset_left = 620.0
+offset_top = 230.0
+offset_right = 770.0
+offset_bottom = 380.0
+mouse_filter = 2
+
+[node name="Paper" type="ColorRect" parent="Board/Pieces/Piece0"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 150.0
+offset_bottom = 150.0
+mouse_filter = 2
+color = Color(0.88, 0.82, 0.68, 1)
+
+[node name="Shape" type="Polygon2D" parent="Board/Pieces/Piece0"]
+color = Color(0.85, 0.22, 0.18, 1)
+polygon = PackedVector2Array(150, 150, 40, 150, 43.7, 121.5, 54.7, 95, 72.2, 72.2, 95, 54.7, 121.5, 43.7, 150, 40)
+
+[node name="Piece1" type="Control" parent="Board/Pieces"]
+offset_left = 450.0
+offset_top = 230.0
+offset_right = 600.0
+offset_bottom = 380.0
+mouse_filter = 2
+
+[node name="Paper" type="ColorRect" parent="Board/Pieces/Piece1"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 150.0
+offset_bottom = 150.0
+mouse_filter = 2
+color = Color(0.88, 0.82, 0.68, 1)
+
+[node name="Shape" type="Polygon2D" parent="Board/Pieces/Piece1"]
+color = Color(0.96, 0.76, 0.18, 1)
+polygon = PackedVector2Array(0, 150, -0, 40, 28.5, 43.7, 55, 54.7, 77.8, 72.2, 95.3, 95, 106.3, 121.5, 110, 150)
+
+[node name="Piece2" type="Control" parent="Board/Pieces"]
+offset_left = 620.0
+offset_top = 50.0
+offset_right = 770.0
+offset_bottom = 200.0
+mouse_filter = 2
+
+[node name="Paper" type="ColorRect" parent="Board/Pieces/Piece2"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 150.0
+offset_bottom = 150.0
+mouse_filter = 2
+color = Color(0.88, 0.82, 0.68, 1)
+
+[node name="Shape" type="Polygon2D" parent="Board/Pieces/Piece2"]
+color = Color(0.2, 0.6, 0.32, 1)
+polygon = PackedVector2Array(150, 0, 150, 110, 121.5, 106.3, 95, 95.3, 72.2, 77.8, 54.7, 55, 43.7, 28.5, 40, 0)
+
+[node name="Piece3" type="Control" parent="Board/Pieces"]
+offset_left = 450.0
+offset_top = 50.0
+offset_right = 600.0
+offset_bottom = 200.0
+mouse_filter = 2
+
+[node name="Paper" type="ColorRect" parent="Board/Pieces/Piece3"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 150.0
+offset_bottom = 150.0
+mouse_filter = 2
+color = Color(0.88, 0.82, 0.68, 1)
+
+[node name="Shape" type="Polygon2D" parent="Board/Pieces/Piece3"]
+color = Color(0.2, 0.4, 0.82, 1)
+polygon = PackedVector2Array(0, 0, 110, 0, 106.3, 28.5, 95.3, 55, 77.8, 77.8, 55, 95.3, 28.5, 106.3, 0, 110)
+
+[node name="Message" type="Label" parent="Board"]
+visible = false
+offset_left = 40.0
+offset_top = 360.0
+offset_right = 340.0
+offset_bottom = 390.0
+mouse_filter = 2
+text = "Ảnh đã vá xong."
+horizontal_alignment = 1

@@ -8,6 +8,7 @@ extends CharacterBody3D
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _held_item: Node3D
 var _reading := false
+var _patch_ui: CanvasLayer
 
 @onready var _head: Node3D = $Head
 @onready var _ray: RayCast3D = $Head/Camera3D/InteractRay
@@ -24,9 +25,12 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _reading:
+	if _reading or is_patching():
 		if event.is_action_pressed(&"ui_cancel") or event.is_action_pressed(&"interact"):
-			close_note()
+			if _reading:
+				close_note()
+			else:
+				stop_patching()
 			get_viewport().set_input_as_handled()
 		return
 
@@ -50,7 +54,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= _gravity * delta
 
 	var input := Vector2.ZERO
-	if not _reading:
+	if not _reading and not is_patching():
 		input = Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
 	var direction := global_basis * Vector3(input.x, 0.0, input.y)
 	var speed := sprint_speed if Input.is_action_pressed(&"sprint") else walk_speed
@@ -61,7 +65,7 @@ func _physics_process(delta: float) -> void:
 
 
 func apply_mouse_look(relative: Vector2) -> void:
-	if _reading:
+	if _reading or is_patching():
 		return
 	rotate_y(-relative.x * mouse_sensitivity)
 	var limit := deg_to_rad(pitch_limit_degrees)
@@ -83,6 +87,9 @@ func interact_target() -> Node:
 func try_interact() -> void:
 	if _reading:
 		close_note()
+		return
+	if is_patching():
+		stop_patching()
 		return
 	var target := interact_target()
 	if target != null:
@@ -112,6 +119,8 @@ func is_reading() -> bool:
 
 
 func show_note(text: String) -> void:
+	if is_patching():
+		return
 	_reading = true
 	velocity.x = 0.0
 	velocity.z = 0.0
@@ -126,9 +135,36 @@ func close_note() -> void:
 	_update_prompt()
 
 
+func is_patching() -> bool:
+	return _patch_ui != null
+
+
+func start_patching(ui: CanvasLayer) -> void:
+	if ui == null or _reading or is_patching():
+		return
+	_patch_ui = ui
+	velocity.x = 0.0
+	velocity.z = 0.0
+	ui.call(&"open")
+	if DisplayServer.has_feature(DisplayServer.FEATURE_MOUSE):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_update_prompt()
+
+
+func stop_patching() -> void:
+	if not is_patching():
+		return
+	var ui := _patch_ui
+	_patch_ui = null
+	ui.call(&"close")
+	if DisplayServer.has_feature(DisplayServer.FEATURE_MOUSE):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_update_prompt()
+
+
 func _update_prompt() -> void:
 	var target: Node = null
-	if not _reading:
+	if not _reading and not is_patching():
 		target = interact_target()
 	_prompt.visible = target != null
 	if target != null:
