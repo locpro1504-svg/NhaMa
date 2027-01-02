@@ -1,4 +1,4 @@
-# Bàn giao cho phiên chat mới (cập nhật 02/01/2027, xong VS-2)
+# Bàn giao cho phiên chat mới (cập nhật 01/01/2027, sau VS-1, đổi phân vai)
 
 Đây là thông tin tham khảo. Hãy đối chiếu với repo trước khi làm; nếu lệch thì tin repo và báo cho Owner.
 
@@ -27,32 +27,9 @@ P4, G4, G5 cùng code.
 4. AI review không chạy được thì không coi là đã test. P5 trên máy Owner là bằng chứng chính thức.
 5. Đạt thì mới import. Lỗi phát hiện sau khi import thì đưa task về vòng sửa theo quy trình GDAF.
 
-## Cách điều phối chia việc (bắt buộc)
-Điều phối tự phân tích và chia nhỏ công việc, không đợi Owner chia. Trước khi soạn yêu cầu cho bất kỳ
-mốc nào (VS-3, VS-4...):
-1. Đọc `docs/game_design.md` và code liên quan, liệt kê các phần phải làm và phần thiết kế còn thiếu.
-2. Đề xuất các lát, trình bày thành bảng: mục tiêu, Owner chơi thử được gì, file dự kiến, phụ thuộc,
-   rủi ro. Nói rõ nên làm lát nào trước và vì sao. Owner duyệt rồi mới soạn yêu cầu.
-
-Một lát đúng cỡ:
-- Có một hành vi chơi thử được và kiểm tra được, xong là dùng được, không phải code dở dang.
-- Khoảng 7 đến 9 file, tối đa khoảng 7 tiêu chí nghiệm thu, kết quả khoảng 1.200 dòng trở xuống
-  (cỡ VS-2a, VS-2b).
-- Tách khi lát đụng nhiều hệ thống, vừa thêm giao diện vừa thêm cơ chế mới, hoặc review không đạt
-  hai lần.
-- Không tách vụn: mỗi task tốn đủ 8 gate và một vòng review. Gộp các lỗi nhỏ trong "Còn tồn" thành
-  một task dọn dẹp.
-- Làm phần nền trước (dữ liệu, tương tác), phần dùng nền sau. Câu hỏi thiết kế chưa rõ thì hỏi Owner
-  trước, không để AI viết code tự đoán.
-
-Giao việc:
-- Mỗi lát: một chat viết code mới, một chat review riêng. Một chat điều phối cho mỗi mốc để đỡ tốn token.
-- Chỉ đính kèm file cần thiết; manifest đủ mọi script mà test và cảnh dùng tới.
-- Gộp các lệnh không cần xác nhận vào một khối; mỗi lệnh gate kết thúc một khối.
-
 ## Repo
-- GDAF (quy trình, task, gate): https://github.com/locpro1504-svg/GDAF (hồ sơ VS-2b ở commit `90df93d`)
-- NhaMa (game Godot): https://github.com/locpro1504-svg/NhaMa (code VS-2b ở commit `a2ee2cc`)
+- GDAF (quy trình, task, gate): https://github.com/locpro1504-svg/GDAF (main `8b7089b`)
+- NhaMa (game Godot): https://github.com/locpro1504-svg/NhaMa (code VS-1 ở commit `690d41c`)
 - Kit song song (chỉ tham chiếu, chưa duyệt): https://github.com/locpro1504-svg/GDAF_Parallel_Implementation_Kit
 
 ## Máy của Owner
@@ -69,29 +46,11 @@ Giao việc:
   `scenes/test_room.tscn` dùng Player, `tests/test_vs1.gd`, `tests/test_vs1_contract.py`.
   Yêu cầu ở `docs/vs1.md`. P5 PASS cả ba lớp, Owner chơi thử đạt.
 
-- VS-2a (GDAF-20270101-0002): nhìn vào vật có gợi ý E, nhặt bát, đặt lên mâm, đọc giấy, mở rương.
-  Yêu cầu ở `docs/vs2a.md`. AI review vòng 1 KHÔNG ĐẠT (gdlint), vòng 2 ĐẠT. P5 PASS cả ba lớp,
-  test có cửa sổ 60/60, Owner chơi thử đạt. Đã đóng.
-
-- VS-2b (GDAF-20270102-0001): vá ảnh, kéo 4 mảnh vào khung. Yêu cầu ở `docs/vs2b.md`. AI review ĐẠT
-  (chỉ giai đoạn A, chưa thử đột biến). P5 PASS cả ba lớp, test có cửa sổ vs2a 60/60, vs2b 51/51,
-  Owner chơi thử đạt. Đã đóng.
-
-## Việc tiếp theo: VS-3 và VS-4, sổ tay và câu đố cái bát (chưa lập kế hoạch)
-Xem `docs/game_design.md` mục 4 và 6. Điều phối đề xuất phạm vi, Owner duyệt trước khi soạn yêu cầu.
+## Việc tiếp theo: VS-2 (kế hoạch chưa được duyệt)
+Theo `docs/game_design.md`: nhặt, đặt, đọc, mở, vá ảnh đơn giản. Phím `interact` (E) đã đăng ký.
+Đề xuất tách VS-2a (nhặt, đặt, đọc, mở) và VS-2b (vá ảnh): Owner chưa duyệt.
 
 ## Còn tồn
-- VS-2b: nếu mất sự kiện nhả chuột (ví dụ chuyển cửa sổ lúc đang kéo), mảnh có thể vẫn bám con trỏ.
-  Mới suy từ code, chưa tái hiện.
-- VS-2b: cửa sổ nhỏ hơn 800x400 sẽ cắt màn hình vá (dự án chưa đặt chế độ co giãn).
-- `test_vs2b.gd`: chưa test giữ Esc, trọng lực khi đang vá, vá khi đang đọc giấy; chưa đo bằng đột biến.
-- VS-2a: đứng sát tường thì bát đang cầm chui vào tường.
-- VS-2a: mâm nhận mọi vật đang cầm; sửa khi có thêm vật nhặt được.
-- `test_vs2a.gd`: các ca đóng giấy không khẳng định giấy đã mở trước đó; ca Crosshair không kiểm vị trí;
-  chưa test Esc thả chuột khi không đọc, click giữ lại chuột, rê chuột thật xoay góc nhìn.
-- P5 chạy headless nên bỏ qua 3 ca giữ chuột. Chạy thêm test có cửa sổ và không chạm chuột
-  (một lần trên máy Owner FAIL 2 ca, chạy lại 3 lần đều đạt 60/60; nghi do chuột bị động).
-- GDAF chưa có lệnh ghi kết quả từng tiêu chí nên VS-2a cũng vẫn ghi PENDING.
 - Chỉnh độ nhạy chuột trong game (`mouse_sensitivity` đã là biến @export).
 - "Nhà khối hộp" trong lộ trình chưa làm; VS-0 và VS-1 mới dùng phòng thử.
 - Hồ sơ hai task VS-0 và VS-1 vẫn ghi tiêu chí nghiệm thu là PENDING dù đã đóng.
@@ -114,14 +73,6 @@ Xem `docs/game_design.md` mục 4 và 6. Điều phối đề xuất phạm vi, 
 - P5 chỉ PASS khi cả 3 lớp PASS: cần `tests/test_*.py` và `tests/test_*.gd` (extends SceneTree),
   AI viết code cung cấp trong cùng task.
 - Kết quả phải qua AI test và review trước khi import. VS-1 bản đầu sai số đếm ca trong test.
-- Yêu cầu gửi AI viết code nên nêu giới hạn của gdlint (tối đa 20 hàm công khai mỗi file).
-- Manifest phải có mọi script mà test cũ và phòng thử dùng tới (VS-2b thiếu `chest.gd`,
-  `place_spot.gd` nên AI viết code phải dùng bản giả).
-- Tiết kiệm token khi review: đính kèm file yêu cầu thay cho `prompt.md` (repo đã có file ngữ cảnh),
-  yêu cầu viết kết luận trước (giai đoạn A), đột biến và ảnh để sau.
-- Chuyển đúng trạng thái trước khi duyệt gate kế tiếp (G7 chỉ ghi được khi VERIFIED).
-- Chỉ chép code vào NhaMa sau khi thấy `[OK] Recorded G7`.
-- `Get-GDAFTask.ps1` không in phạm vi và tiêu chí: đọc `03_Task_Manager\TASK\TASK.md` trước G1.
 - Chơi thử trước G6 trên bản sao: chép NhaMa (bỏ `.git`, `.godot`) sang thư mục mới, đè
   `04_Workspace\Review\TASK\IMPORT\files` lên, chạy `--import` rồi mở `res://scenes/test_room.tscn`.
 - `-EvidenceRef` tính từ `06_Test_Evidence`: dùng `"$T/p5_report.json"`.
