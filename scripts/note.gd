@@ -1,6 +1,7 @@
 extends StaticBody3D
 
 @export var note_text := "Tờ giấy thử. Nội dung thật sẽ viết sau."
+@export var record_event: StringName = &""
 
 
 func _ready() -> void:
@@ -13,3 +14,5 @@ func prompt_text(_player: Node) -> String:
 
 func interact(player: Node) -> void:
 	player.show_note(note_text)
+	if record_event != &"":
+		player.record(record_event)

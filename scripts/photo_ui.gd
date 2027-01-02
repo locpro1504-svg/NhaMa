@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+signal completed
+
 const BOARD_SIZE := Vector2(800.0, 400.0)
 const PIECE_SIZE := Vector2(150.0, 150.0)
 const SNAP_DISTANCE := 30.0
@@ -90,6 +92,8 @@ func end_drag() -> void:
 	# Mảnh đã khóa xuống dưới cùng để không che mất mảnh còn kéo được.
 	piece.get_parent().move_child(piece, 0)
 	_message.visible = is_complete()
+	if is_complete():
+		completed.emit()
 
 
 func piece_position(index: int) -> Vector2:

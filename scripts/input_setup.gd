@@ -7,6 +7,7 @@ const KEY_BINDINGS := {
 	&"move_right": KEY_D,
 	&"sprint": KEY_SHIFT,
 	&"interact": KEY_E,
+	&"notebook": KEY_TAB,
 }
 
 

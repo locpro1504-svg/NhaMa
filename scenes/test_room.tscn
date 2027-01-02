@@ -240,6 +240,29 @@ mesh = SubResource("BoxMesh_note")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
 shape = SubResource("BoxShape3D_note")
 
+[node name="BowlNoteStand" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.45, 3.8)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BowlNoteStand"]
+mesh = SubResource("BoxMesh_notestand")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BowlNoteStand"]
+shape = SubResource("BoxShape3D_notestand")
+
+[node name="BowlNote" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.9, 3.8)
+script = ExtResource("5_note")
+note_text = "Bát thằng Út sứt một miếng, đáy có con cá. Tôi cất rồi. Đừng ai dọn nó ra mâm nữa."
+record_event = &"bowl_note_read"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BowlNote"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("BoxMesh_note")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BowlNote"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+shape = SubResource("BoxShape3D_note")
+
 [node name="Chest" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -2.5)
 script = ExtResource("6_chest")

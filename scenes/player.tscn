@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/notebook.gd" id="2_notebook"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.35
@@ -73,4 +74,49 @@ offset_bottom = -16.0
 mouse_filter = 2
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="NotebookPanel" type="Panel" parent="HUD"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = 200.0
+mouse_filter = 2
+script = ExtResource("2_notebook")
+
+[node name="TodoTitle" type="Label" parent="HUD/NotebookPanel"]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 576.0
+offset_bottom = 44.0
+mouse_filter = 2
+text = "Việc cần làm"
+
+[node name="TodoText" type="Label" parent="HUD/NotebookPanel"]
+offset_left = 24.0
+offset_top = 52.0
+offset_right = 576.0
+offset_bottom = 160.0
+mouse_filter = 2
+autowrap_mode = 3
+
+[node name="SeenTitle" type="Label" parent="HUD/NotebookPanel"]
+offset_left = 24.0
+offset_top = 180.0
+offset_right = 576.0
+offset_bottom = 208.0
+mouse_filter = 2
+text = "Điều đã thấy"
+
+[node name="SeenText" type="Label" parent="HUD/NotebookPanel"]
+offset_left = 24.0
+offset_top = 216.0
+offset_right = 576.0
+offset_bottom = 384.0
+mouse_filter = 2
 autowrap_mode = 3

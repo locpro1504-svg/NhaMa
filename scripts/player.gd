@@ -16,6 +16,7 @@ var _patch_ui: CanvasLayer
 @onready var _prompt: Label = $HUD/Prompt
 @onready var _note_panel: Panel = $HUD/NotePanel
 @onready var _note_label: Label = $HUD/NotePanel/NoteText
+@onready var _notebook: Panel = $HUD/NotebookPanel
 
 
 func _ready() -> void:
@@ -25,6 +26,12 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_notebook_open():
+		if event.is_action_pressed(&"notebook") or event.is_action_pressed(&"ui_cancel"):
+			close_notebook()
+			get_viewport().set_input_as_handled()
+		return
+
 	if _reading or is_patching():
 		if event.is_action_pressed(&"ui_cancel") or event.is_action_pressed(&"interact"):
 			if _reading:
@@ -34,7 +41,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		return
 
-	if event.is_action_pressed(&"interact"):
+	if event.is_action_pressed(&"notebook"):
+		open_notebook()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed(&"interact"):
 		try_interact()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed(&"ui_cancel"):
@@ -54,7 +64,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= _gravity * delta
 
 	var input := Vector2.ZERO
-	if not _reading and not is_patching():
+	if not _is_busy():
 		input = Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
 	var direction := global_basis * Vector3(input.x, 0.0, input.y)
 	var speed := sprint_speed if Input.is_action_pressed(&"sprint") else walk_speed
@@ -65,7 +75,7 @@ func _physics_process(delta: float) -> void:
 
 
 func apply_mouse_look(relative: Vector2) -> void:
-	if _reading or is_patching():
+	if _is_busy():
 		return
 	rotate_y(-relative.x * mouse_sensitivity)
 	var limit := deg_to_rad(pitch_limit_degrees)
@@ -85,6 +95,8 @@ func interact_target() -> Node:
 
 
 func try_interact() -> void:
+	if is_notebook_open():
+		return
 	if _reading:
 		close_note()
 		return
@@ -119,7 +131,7 @@ func is_reading() -> bool:
 
 
 func show_note(text: String) -> void:
-	if is_patching():
+	if is_patching() or is_notebook_open():
 		return
 	_reading = true
 	velocity.x = 0.0
@@ -140,7 +152,7 @@ func is_patching() -> bool:
 
 
 func start_patching(ui: CanvasLayer) -> void:
-	if ui == null or _reading or is_patching():
+	if ui == null or _is_busy():
 		return
 	_patch_ui = ui
 	velocity.x = 0.0
@@ -162,9 +174,35 @@ func stop_patching() -> void:
 	_update_prompt()
 
 
+func open_notebook() -> void:
+	if _is_busy():
+		return
+	velocity.x = 0.0
+	velocity.z = 0.0
+	_notebook.show()
+	_update_prompt()
+
+
+func close_notebook() -> void:
+	_notebook.hide()
+	_update_prompt()
+
+
+func is_notebook_open() -> bool:
+	return _notebook.visible
+
+
+func record(event: StringName) -> void:
+	_notebook.call(&"record", event)
+
+
+func _is_busy() -> bool:
+	return _reading or is_patching() or is_notebook_open()
+
+
 func _update_prompt() -> void:
 	var target: Node = null
-	if not _reading and not is_patching():
+	if not _is_busy():
 		target = interact_target()
 	_prompt.visible = target != null
 	if target != null:
