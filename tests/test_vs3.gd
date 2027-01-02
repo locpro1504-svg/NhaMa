@@ -22,7 +22,8 @@ const TODO_BOWL := "Tìm cái bát sứt có con cá."
 const SEEN_BOWL := "Tờ giấy ghi: bát của Út sứt một miếng, đáy có con cá. Có người đã cất nó đi."
 const SEEN_PHOTO := "Ảnh đã vá đủ bốn mảnh."
 const NOTE_HEAD := "Bát thằng Út sứt một miếng, đáy có con cá. "
-const NOTE_BOWL := NOTE_HEAD + "Tôi cất rồi. Đừng ai dọn nó ra mâm nữa."
+const NOTE_TAIL := " Chỗ cất ướt quanh năm."
+const NOTE_BOWL := NOTE_HEAD + "Tôi cất rồi. Đừng ai dọn nó ra mâm nữa." + NOTE_TAIL
 
 var failures := 0
 var checks := 0

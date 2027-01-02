@@ -361,7 +361,7 @@ shape = SubResource("BoxShape3D_notestand")
 [node name="BowlNote" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.9, 3.8)
 script = ExtResource("5_note")
-note_text = "Bát thằng Út sứt một miếng, đáy có con cá. Tôi cất rồi. Đừng ai dọn nó ra mâm nữa."
+note_text = "Bát thằng Út sứt một miếng, đáy có con cá. Tôi cất rồi. Đừng ai dọn nó ra mâm nữa. Chỗ cất ướt quanh năm."
 record_event = &"bowl_note_read"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="BowlNote"]
