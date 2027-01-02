@@ -5,7 +5,12 @@ const TODO_START := "Phục chế xong tấm ảnh rồi ra khỏi nhà."
 const TODO_BOWL := "Tìm cái bát sứt có con cá."
 const SEEN_BOWL := "Tờ giấy ghi: bát của Út sứt một miếng, đáy có con cá. Có người đã cất nó đi."
 const SEEN_PHOTO := "Ảnh đã vá đủ bốn mảnh."
-const SEEN_LINES := {&"bowl_note_read": SEEN_BOWL, &"photo_done": SEEN_PHOTO}
+const SEEN_RICE := "Cơm trong bát vơi đi, dù không ai ngồi đó."
+const SEEN_LINES := {
+	&"bowl_note_read": SEEN_BOWL,
+	&"photo_done": SEEN_PHOTO,
+	&"rice_sunk": SEEN_RICE,
+}
 const TODO_LINES := {&"bowl_note_read": TODO_BOWL}
 
 var _todo := PackedStringArray([TODO_START])
