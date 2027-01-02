@@ -2,6 +2,9 @@ extends StaticBody3D
 
 signal picked_up
 
+@export var chipped := false
+@export var has_fish := false
+
 
 func _ready() -> void:
 	add_to_group(&"interactable")

@@ -13,7 +13,9 @@ var _patch_ui: CanvasLayer
 @onready var _head: Node3D = $Head
 @onready var _ray: RayCast3D = $Head/Camera3D/InteractRay
 @onready var _hold_point: Node3D = $Head/Camera3D/HoldPoint
+@onready var _bowl_view: Node3D = $Head/Camera3D/InspectPoint
 @onready var _prompt: Label = $HUD/Prompt
+@onready var _inspect_hint: Label = $HUD/InspectHint
 @onready var _note_panel: Panel = $HUD/NotePanel
 @onready var _note_label: Label = $HUD/NotePanel/NoteText
 @onready var _notebook: Panel = $HUD/NotebookPanel
@@ -26,6 +28,12 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_inspecting():
+		if event.is_action_pressed(&"inspect") or event.is_action_pressed(&"ui_cancel"):
+			stop_inspect()
+			get_viewport().set_input_as_handled()
+		return
+
 	if is_notebook_open():
 		if event.is_action_pressed(&"notebook") or event.is_action_pressed(&"ui_cancel"):
 			close_notebook()
@@ -41,7 +49,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		return
 
-	if event.is_action_pressed(&"notebook"):
+	if event.is_action_pressed(&"inspect"):
+		start_inspect()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed(&"notebook"):
 		open_notebook()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed(&"interact"):
@@ -95,7 +106,7 @@ func interact_target() -> Node:
 
 
 func try_interact() -> void:
-	if is_notebook_open():
+	if is_notebook_open() or is_inspecting():
 		return
 	if _reading:
 		close_note()
@@ -131,7 +142,7 @@ func is_reading() -> bool:
 
 
 func show_note(text: String) -> void:
-	if is_patching() or is_notebook_open():
+	if is_patching() or is_notebook_open() or is_inspecting():
 		return
 	_reading = true
 	velocity.x = 0.0
@@ -196,8 +207,28 @@ func record(event: StringName) -> void:
 	_notebook.call(&"record", event)
 
 
+func start_inspect() -> void:
+	if _held_item == null or _is_busy():
+		return
+	velocity.x = 0.0
+	velocity.z = 0.0
+	_bowl_view.call(&"show_item", _held_item)
+	_update_prompt()
+
+
+func stop_inspect() -> void:
+	if not is_inspecting():
+		return
+	_bowl_view.call(&"put_back")
+	_update_prompt()
+
+
+func is_inspecting() -> bool:
+	return _bowl_view.call(&"is_showing")
+
+
 func _is_busy() -> bool:
-	return _reading or is_patching() or is_notebook_open()
+	return _reading or is_patching() or is_notebook_open() or is_inspecting()
 
 
 func _update_prompt() -> void:
@@ -207,3 +238,14 @@ func _update_prompt() -> void:
 	_prompt.visible = target != null
 	if target != null:
 		_prompt.text = target.call(&"prompt_text", self)
+	_update_inspect_hint()
+
+
+func _update_inspect_hint() -> void:
+	var text := ""
+	if is_inspecting():
+		text = "[R] Cất lại"
+	elif _held_item != null and not _is_busy():
+		text = "[R] Lật bát"
+	_inspect_hint.visible = not text.is_empty()
+	_inspect_hint.text = text

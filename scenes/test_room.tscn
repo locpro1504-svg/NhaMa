@@ -119,6 +119,34 @@ size = Vector3(0.4, 0.02, 0.3)
 [sub_resource type="BoxShape3D" id="BoxShape3D_photo"]
 size = Vector3(0.4, 0.02, 0.3)
 
+[sub_resource type="StandardMaterial3D" id="Mat_chip"]
+albedo_color = Color(0.08, 0.06, 0.05, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_fish"]
+shading_mode = 0
+albedo_color = Color(0.95, 0.5, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_chip"]
+material = SubResource("Mat_chip")
+size = Vector3(0.09, 0.045, 0.04)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fishbody"]
+material = SubResource("Mat_fish")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.002
+
+[sub_resource type="PrismMesh" id="PrismMesh_fishtail"]
+material = SubResource("Mat_fish")
+size = Vector3(0.05, 0.04, 0.002)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cupboard"]
+material = SubResource("Mat_wood")
+size = Vector3(0.5, 0.8, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cupboard"]
+size = Vector3(0.5, 0.8, 0.8)
+
 [node name="TestRoom" type="Node3D"]
 script = ExtResource("1_input")
 
@@ -210,6 +238,7 @@ shape = SubResource("BoxShape3D_bowlstand")
 [node name="Bowl" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.7, 1.5)
 script = ExtResource("3_pickup")
+chipped = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Bowl"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
@@ -218,6 +247,10 @@ mesh = SubResource("CylinderMesh_bowl")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bowl"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
 shape = SubResource("CylinderShape3D_bowl")
+
+[node name="Chip" type="MeshInstance3D" parent="Bowl"]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, -0.104652, 0.11, 0.104652)
+mesh = SubResource("BoxMesh_chip")
 
 [node name="NoteStand" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.45, -2)
@@ -312,3 +345,86 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
 shape = SubResource("BoxShape3D_photo")
 
 [node name="PatchUI" parent="Photo" instance=ExtResource("8_photo_ui")]
+
+[node name="BowlTrueStand" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.35, -1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BowlTrueStand"]
+mesh = SubResource("BoxMesh_bowlstand")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BowlTrueStand"]
+shape = SubResource("BoxShape3D_bowlstand")
+
+[node name="BowlTrue" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.7, -1)
+script = ExtResource("3_pickup")
+chipped = true
+has_fish = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BowlTrue"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("CylinderMesh_bowl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BowlTrue"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+shape = SubResource("CylinderShape3D_bowl")
+
+[node name="Chip" type="MeshInstance3D" parent="BowlTrue"]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, -0.104652, 0.11, 0.104652)
+mesh = SubResource("BoxMesh_chip")
+
+[node name="Fish" type="Node3D" parent="BowlTrue"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.002, 0)
+
+[node name="Body" type="MeshInstance3D" parent="BowlTrue/Fish"]
+transform = Transform3D(1.5, 0, 0, 0, 1, 0, 0, 0, 1, 0.012, 0, 0)
+mesh = SubResource("CylinderMesh_fishbody")
+
+[node name="Tail" type="MeshInstance3D" parent="BowlTrue/Fish"]
+transform = Transform3D(0, 1, 0, 0, 0, 1, 1, 0, 0, -0.055, 0, 0)
+mesh = SubResource("PrismMesh_fishtail")
+
+[node name="BowlChest" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.28, 0.37, -2.5)
+script = ExtResource("3_pickup")
+has_fish = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BowlChest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("CylinderMesh_bowl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BowlChest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+shape = SubResource("CylinderShape3D_bowl")
+
+[node name="Fish" type="Node3D" parent="BowlChest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.002, 0)
+
+[node name="Body" type="MeshInstance3D" parent="BowlChest/Fish"]
+transform = Transform3D(1.5, 0, 0, 0, 1, 0, 0, 0, 1, 0.012, 0, 0)
+mesh = SubResource("CylinderMesh_fishbody")
+
+[node name="Tail" type="MeshInstance3D" parent="BowlChest/Fish"]
+transform = Transform3D(0, 1, 0, 0, 0, 1, 1, 0, 0, -0.055, 0, 0)
+mesh = SubResource("PrismMesh_fishtail")
+
+[node name="Cupboard" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0.4, -1.3)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cupboard"]
+mesh = SubResource("BoxMesh_cupboard")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cupboard"]
+shape = SubResource("BoxShape3D_cupboard")
+
+[node name="BowlCupboard" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0.8, -1.3)
+script = ExtResource("3_pickup")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BowlCupboard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("CylinderMesh_bowl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BowlCupboard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+shape = SubResource("CylinderShape3D_bowl")
