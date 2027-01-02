@@ -1,4 +1,4 @@
-# Bàn giao cho phiên chat mới (cập nhật 02/01/2027, xong VS-3)
+# Bàn giao cho phiên chat mới (cập nhật 02/01/2027, xong VS-4b)
 
 Đây là thông tin tham khảo. Hãy đối chiếu với repo trước khi làm; nếu lệch thì tin repo và báo cho Owner.
 
@@ -51,8 +51,8 @@ Giao việc:
 - Gộp các lệnh không cần xác nhận vào một khối; mỗi lệnh gate kết thúc một khối.
 
 ## Repo
-- GDAF (quy trình, task, gate): https://github.com/locpro1504-svg/GDAF (hồ sơ VS-3 ở commit `8351bde`)
-- NhaMa (game Godot): https://github.com/locpro1504-svg/NhaMa (code VS-3 ở commit `5c86464`)
+- GDAF (quy trình, task, gate): https://github.com/locpro1504-svg/GDAF (hồ sơ VS-4b ở commit `c3ce544`)
+- NhaMa (game Godot): https://github.com/locpro1504-svg/NhaMa (code VS-4b ở commit `c47a687`)
 - Kit song song (chỉ tham chiếu, chưa duyệt): https://github.com/locpro1504-svg/GDAF_Parallel_Implementation_Kit
 
 ## Máy của Owner
@@ -81,13 +81,19 @@ Giao việc:
   AI review v1 và v2 KHÔNG ĐẠT (test VS-2b, gdlint, gdformat), v3 ĐẠT. P5 PASS cả ba lớp,
   test có cửa sổ vs3 40/40, Owner chơi thử đạt. Đã đóng.
 
-## Việc tiếp theo: L2, bốn bát (VS-4a)
+- VS-4a (GDAF-20270102-0003): bốn bát, cầm lên lật xem đáy (phím R). Yêu cầu ở `docs/vs4a.md`.
+  AI review ĐẠT ngay vòng 1 (giai đoạn A và đọc code). P5 PASS cả ba lớp, test có cửa sổ vs2a, vs2b,
+  vs3, vs4a đều 0 FAIL, Owner chơi thử đạt. Đã đóng.
+
+- VS-4b (GDAF-20270102-0004): chỗ thứ sáu, nồi cơm cạnh mâm, đúng bát thì cơm vơi, sai thì đũa dựng.
+  Yêu cầu ở `docs/vs4b.md`. AI review ĐẠT vòng 1. P5 PASS cả ba lớp, test có cửa sổ vs2a, vs2b, vs3,
+  vs4a, vs4b đều 0 FAIL, Owner chơi thử đạt. Đã đóng.
+
+## Việc tiếp theo: L4, giếng (VS-4c)
 Owner đã duyệt ngày 02/01/2027:
 
 | Lát | Nội dung | File dự kiến |
 |---|---|---|
-| L2 (VS-4a) | Bốn bát, cầm lên lật xem đáy | `bowl_view.gd` (mới), `pickup.gd`, `player.gd`, `player.tscn`, `test_room.tscn`, 2 test |
-| L3 (VS-4b) | Chỗ thứ sáu: xới cơm, đúng thì cơm vơi, sai thì đũa dựng | `rice_spot.gd` (mới), `place_spot.gd`, `test_room.tscn`, `notebook.gd`, 2 test |
 | L4 (VS-4c) | Giếng: bát đúng nằm trong gàu | `well.gd` (mới), `test_room.tscn`, `pickup.gd`, 2 test |
 
 Quyết định đã duyệt:
@@ -97,11 +103,13 @@ Quyết định đã duyệt:
 - "Bát của mình" và cửa trước để VS-7.
 - VS-3, VS-4 làm trong phòng thử; thêm một lát dựng nhà khối hộp trước VS-5.
 
-**Cần Owner xác nhận khi soạn L2** (điều phối đề xuất, chưa duyệt): bát đúng sứt + có cá;
-giả 1 sứt, không cá (bệ hiện tại); giả 2 có cá, không sứt (rương); giả 3 không sứt, không cá (chạn).
+Bốn bát (đã làm ở VS-4a): `BowlTrue` sứt và có cá (bệ tạm (4.2, -1.0), L4 chuyển xuống giếng);
+`Bowl` sứt, không cá; `BowlChest` có cá, không sứt; `BowlCupboard` trơn. `pickup.gd` có `chipped`,
+`has_fish`. Xem đáy chưa ghi sổ.
 
-Lưu ý cho L2: giữ node `Bowl` và gợi ý "[E] Nhặt bát" vì test cũ dựa vào; vật mới không được chắn
-đường hay tia nhìn của test cũ; giữ nguyên `note_text` mặc định của `Note`.
+Lưu ý cho L4: `test_vs4a.gd` và `test_vs4b.gd` ngắm `BowlTrue` tại bệ tạm (4.2, -1.0). Chuyển bát
+xuống giếng thì hai test này phải sửa, cần Owner duyệt đưa vào `scope_in`. `player.gd` đã có 19/20 hàm
+công khai. Đang cầm bát khác vẫn xới được bát trên mâm: giữ nguyên.
 
 ## Còn tồn
 - VS-2b: nếu mất sự kiện nhả chuột (ví dụ chuyển cửa sổ lúc đang kéo), mảnh có thể vẫn bám con trỏ.
@@ -134,7 +142,16 @@ Lưu ý cho L2: giữ node `Bowl` và gợi ý "[E] Nhặt bát" vì test cũ d�
 - Sổ chỉ ghi `photo_done` khi vá ảnh mở qua `Photo.interact`.
 - Gọi thẳng `note.interact()` khi sổ mở vẫn ghi sự kiện (trong game không xảy ra).
 
+- VS-4a: đứng sát tường rồi lật bát thì tường che đáy (`InspectPoint` cách camera 0,45 m).
+  Gộp với lỗi bát đang cầm chui vào tường.
+- `test_vs4a.gd`: chưa so tọa độ bốn bát với bảng, chưa kiểm vị trí `Chip`, `Fish`, `InspectHint`.
+
+- `test_vs4b.gd`: chưa kiểm cỡ bát trang trí, vị trí nồi, hình đũa; chưa xới lại chờ ghi sổ sau khi
+  nhấc giữa chừng; chưa đổi `chipped`/`has_fish` để chứng minh không xét theo tên.
+
 ## Bài học khi chạy quy trình
+- VS-4a chạy từ G3 đến đóng task bằng một file `.ps1` (vẫn dừng ở từng gate để Owner gõ Task ID,
+  chạy lại được). Không dán chuỗi lệnh có gate thành một khối vì lệnh gate nuốt các dòng sau.
 - Yêu cầu nên dặn AI viết code: giữ nguyên chữ ký hàm cũ (test hợp đồng so chuỗi), dòng tối đa 100 ký tự.
 - Nhiều lệnh cần Task ID hoặc import ID: lấy từ thư mục mới nhất bằng PowerShell để Owner khỏi sửa tay.
 - Mọi script GDAF thêm `-GdafRoot C:\Game\GDAF`; cầu nối, P4, P5 thêm `--root C:\Game\GDAF`.
