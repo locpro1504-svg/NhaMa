@@ -27,6 +27,29 @@ P4, G4, G5 cùng code.
 4. AI review không chạy được thì không coi là đã test. P5 trên máy Owner là bằng chứng chính thức.
 5. Đạt thì mới import. Lỗi phát hiện sau khi import thì đưa task về vòng sửa theo quy trình GDAF.
 
+## Cách điều phối chia việc (bắt buộc)
+Điều phối tự phân tích và chia nhỏ công việc, không đợi Owner chia. Trước khi soạn yêu cầu cho bất kỳ
+mốc nào (VS-3, VS-4...):
+1. Đọc `docs/game_design.md` và code liên quan, liệt kê các phần phải làm và phần thiết kế còn thiếu.
+2. Đề xuất các lát, trình bày thành bảng: mục tiêu, Owner chơi thử được gì, file dự kiến, phụ thuộc,
+   rủi ro. Nói rõ nên làm lát nào trước và vì sao. Owner duyệt rồi mới soạn yêu cầu.
+
+Một lát đúng cỡ:
+- Có một hành vi chơi thử được và kiểm tra được, xong là dùng được, không phải code dở dang.
+- Khoảng 7 đến 9 file, tối đa khoảng 7 tiêu chí nghiệm thu, kết quả khoảng 1.200 dòng trở xuống
+  (cỡ VS-2a, VS-2b).
+- Tách khi lát đụng nhiều hệ thống, vừa thêm giao diện vừa thêm cơ chế mới, hoặc review không đạt
+  hai lần.
+- Không tách vụn: mỗi task tốn đủ 8 gate và một vòng review. Gộp các lỗi nhỏ trong "Còn tồn" thành
+  một task dọn dẹp.
+- Làm phần nền trước (dữ liệu, tương tác), phần dùng nền sau. Câu hỏi thiết kế chưa rõ thì hỏi Owner
+  trước, không để AI viết code tự đoán.
+
+Giao việc:
+- Mỗi lát: một chat viết code mới, một chat review riêng. Một chat điều phối cho mỗi mốc để đỡ tốn token.
+- Chỉ đính kèm file cần thiết; manifest đủ mọi script mà test và cảnh dùng tới.
+- Gộp các lệnh không cần xác nhận vào một khối; mỗi lệnh gate kết thúc một khối.
+
 ## Repo
 - GDAF (quy trình, task, gate): https://github.com/locpro1504-svg/GDAF (hồ sơ VS-2b ở commit `90df93d`)
 - NhaMa (game Godot): https://github.com/locpro1504-svg/NhaMa (code VS-2b ở commit `a2ee2cc`)
