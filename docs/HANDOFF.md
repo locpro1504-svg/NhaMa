@@ -1,4 +1,4 @@
-# Bàn giao cho phiên chat mới (cập nhật 01/01/2027, sau VS-2a)
+# Bàn giao cho phiên chat mới (cập nhật 02/01/2027, xong VS-2)
 
 Đây là thông tin tham khảo. Hãy đối chiếu với repo trước khi làm; nếu lệch thì tin repo và báo cho Owner.
 
@@ -28,8 +28,8 @@ P4, G4, G5 cùng code.
 5. Đạt thì mới import. Lỗi phát hiện sau khi import thì đưa task về vòng sửa theo quy trình GDAF.
 
 ## Repo
-- GDAF (quy trình, task, gate): https://github.com/locpro1504-svg/GDAF (hồ sơ VS-2a ở commit `5972a67`)
-- NhaMa (game Godot): https://github.com/locpro1504-svg/NhaMa (code VS-2a ở commit `7a79fd9`)
+- GDAF (quy trình, task, gate): https://github.com/locpro1504-svg/GDAF (hồ sơ VS-2b ở commit `90df93d`)
+- NhaMa (game Godot): https://github.com/locpro1504-svg/NhaMa (code VS-2b ở commit `a2ee2cc`)
 - Kit song song (chỉ tham chiếu, chưa duyệt): https://github.com/locpro1504-svg/GDAF_Parallel_Implementation_Kit
 
 ## Máy của Owner
@@ -50,13 +50,18 @@ P4, G4, G5 cùng code.
   Yêu cầu ở `docs/vs2a.md`. AI review vòng 1 KHÔNG ĐẠT (gdlint), vòng 2 ĐẠT. P5 PASS cả ba lớp,
   test có cửa sổ 60/60, Owner chơi thử đạt. Đã đóng.
 
-## Việc tiếp theo: VS-2b, vá ảnh đơn giản (chưa lập kế hoạch)
-Kéo vài mảnh vào đúng chỗ trong khung. Owner đã duyệt việc tách VS-2a/VS-2b, chưa duyệt chi tiết VS-2b.
-Lưu ý khi viết yêu cầu:
-- P3 không nhận file ảnh: mảnh ảnh vẽ tạm bằng hình khối trong Godot.
-- Cần con trỏ chuột để kéo, trong khi `player.gd` đang giữ chuột và bấm chuột trái thì giữ lại.
+- VS-2b (GDAF-20270102-0001): vá ảnh, kéo 4 mảnh vào khung. Yêu cầu ở `docs/vs2b.md`. AI review ĐẠT
+  (chỉ giai đoạn A, chưa thử đột biến). P5 PASS cả ba lớp, test có cửa sổ vs2a 60/60, vs2b 51/51,
+  Owner chơi thử đạt. Đã đóng.
+
+## Việc tiếp theo: VS-3 và VS-4, sổ tay và câu đố cái bát (chưa lập kế hoạch)
+Xem `docs/game_design.md` mục 4 và 6. Điều phối đề xuất phạm vi, Owner duyệt trước khi soạn yêu cầu.
 
 ## Còn tồn
+- VS-2b: nếu mất sự kiện nhả chuột (ví dụ chuyển cửa sổ lúc đang kéo), mảnh có thể vẫn bám con trỏ.
+  Mới suy từ code, chưa tái hiện.
+- VS-2b: cửa sổ nhỏ hơn 800x400 sẽ cắt màn hình vá (dự án chưa đặt chế độ co giãn).
+- `test_vs2b.gd`: chưa test giữ Esc, trọng lực khi đang vá, vá khi đang đọc giấy; chưa đo bằng đột biến.
 - VS-2a: đứng sát tường thì bát đang cầm chui vào tường.
 - VS-2a: mâm nhận mọi vật đang cầm; sửa khi có thêm vật nhặt được.
 - `test_vs2a.gd`: các ca đóng giấy không khẳng định giấy đã mở trước đó; ca Crosshair không kiểm vị trí;
@@ -87,6 +92,12 @@ Lưu ý khi viết yêu cầu:
   AI viết code cung cấp trong cùng task.
 - Kết quả phải qua AI test và review trước khi import. VS-1 bản đầu sai số đếm ca trong test.
 - Yêu cầu gửi AI viết code nên nêu giới hạn của gdlint (tối đa 20 hàm công khai mỗi file).
+- Manifest phải có mọi script mà test cũ và phòng thử dùng tới (VS-2b thiếu `chest.gd`,
+  `place_spot.gd` nên AI viết code phải dùng bản giả).
+- Tiết kiệm token khi review: đính kèm file yêu cầu thay cho `prompt.md` (repo đã có file ngữ cảnh),
+  yêu cầu viết kết luận trước (giai đoạn A), đột biến và ảnh để sau.
+- Chuyển đúng trạng thái trước khi duyệt gate kế tiếp (G7 chỉ ghi được khi VERIFIED).
+- Chỉ chép code vào NhaMa sau khi thấy `[OK] Recorded G7`.
 - `Get-GDAFTask.ps1` không in phạm vi và tiêu chí: đọc `03_Task_Manager\TASK\TASK.md` trước G1.
 - Chơi thử trước G6 trên bản sao: chép NhaMa (bỏ `.git`, `.godot`) sang thư mục mới, đè
   `04_Workspace\Review\TASK\IMPORT\files` lên, chạy `--import` rồi mở `res://scenes/test_room.tscn`.
